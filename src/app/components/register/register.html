@@ -1,0 +1,121 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+      <div class="card shadow">
+        <div class="card-body p-4">
+          <h3 class="card-title text-center mb-4">Crear Cuenta</h3>
+          
+          <form (ngSubmit)="onSubmit()" #registerForm="ngForm">
+            <!-- Nombre -->
+            <div class="mb-3">
+              <label for="firstName" class="form-label">Nombre</label>
+              <input 
+                type="text" 
+                class="form-control" 
+                id="firstName" 
+                name="firstName"
+                [(ngModel)]="firstName"
+                required
+                #firstNameInput="ngModel"
+                [class.is-invalid]="firstNameInput.invalid && firstNameInput.touched">
+              <div class="invalid-feedback" *ngIf="firstNameInput.invalid && firstNameInput.touched">
+                El nombre es obligatorio
+              </div>
+            </div>
+
+            <!-- Apellido -->
+            <div class="mb-3">
+              <label for="lastName" class="form-label">Apellido</label>
+              <input 
+                type="text" 
+                class="form-control" 
+                id="lastName" 
+                name="lastName"
+                [(ngModel)]="lastName"
+                required
+                #lastNameInput="ngModel"
+                [class.is-invalid]="lastNameInput.invalid && lastNameInput.touched">
+              <div class="invalid-feedback" *ngIf="lastNameInput.invalid && lastNameInput.touched">
+                El apellido es obligatorio
+              </div>
+            </div>
+
+            <!-- Email -->
+            <div class="mb-3">
+              <label for="email" class="form-label">Correo Electrónico</label>
+              <input 
+                type="email" 
+                class="form-control" 
+                id="email" 
+                name="email"
+                [(ngModel)]="email"
+                required
+                email
+                #emailInput="ngModel"
+                [class.is-invalid]="emailInput.invalid && emailInput.touched">
+              <div class="invalid-feedback" *ngIf="emailInput.errors?.['required'] && emailInput.touched">
+                El correo es obligatorio
+              </div>
+              <div class="invalid-feedback" *ngIf="emailInput.errors?.['email'] && emailInput.touched">
+                Ingresa un correo válido
+              </div>
+            </div>
+
+            <!-- Teléfono (opcional) -->
+            <div class="mb-3">
+              <label for="phone" class="form-label">Teléfono (opcional)</label>
+              <input 
+                type="tel" 
+                class="form-control" 
+                id="phone" 
+                name="phone"
+                [(ngModel)]="phone">
+            </div>
+
+            <!-- Contraseña -->
+            <div class="mb-3">
+              <label for="password" class="form-label">Contraseña</label>
+              <input 
+                type="password" 
+                class="form-control" 
+                id="password" 
+                name="password"
+                [(ngModel)]="password"
+                required
+                minlength="6"
+                #passwordInput="ngModel"
+                [class.is-invalid]="passwordInput.invalid && passwordInput.touched">
+              <div class="invalid-feedback" *ngIf="passwordInput.errors?.['required'] && passwordInput.touched">
+                La contraseña es obligatoria
+              </div>
+              <div class="invalid-feedback" *ngIf="passwordInput.errors?.['minlength'] && passwordInput.touched">
+                Mínimo 6 caracteres
+              </div>
+            </div>
+
+            <input type="hidden" name="roleId" [(ngModel)]="roleId" value="3">
+
+            <div *ngIf="errorMessage" class="alert alert-danger">
+              {{ errorMessage }}
+            </div>
+            <div *ngIf="successMessage" class="alert alert-success">
+              {{ successMessage }}
+            </div>
+
+            <button 
+              type="submit" 
+              class="btn btn-primary w-100 mt-3"
+              [disabled]="registerForm.invalid">
+              Registrarse
+            </button>
+          </form>
+
+          <div class="text-center mt-3">
+            <span>¿Ya tienes cuenta? </span>
+            <a routerLink="/login">Inicia Sesión</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

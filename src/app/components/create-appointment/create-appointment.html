@@ -1,0 +1,50 @@
+<div class="container mt-4">
+  <h2>Agendar Nueva Cita</h2>
+
+  <div class="row mt-4">
+    <div class="col-md-4">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">Seleccionar Servicio</h5>
+          <select class="form-select mb-3" [(ngModel)]="selectedServiceId" (change)="searchSlots()">
+            <option *ngFor="let s of services" [value]="s.id">{{ s.name }}</option>
+          </select>
+
+          <label class="form-label">Fecha</label>
+          <input type="date" class="form-control mb-3" [(ngModel)]="selectedDate" (change)="searchSlots()">
+
+          <label class="form-label">Notas (opcional)</label>
+          <textarea class="form-control" [(ngModel)]="notes" rows="2"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-8">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">Horarios Disponibles</h5>
+          <div *ngIf="slots.length === 0" class="alert alert-warning">
+            No hay horarios disponibles para esta fecha.
+          </div>
+          <div class="list-group">
+            <button *ngFor="let slot of slots" 
+                    class="list-group-item list-group-item-action"
+                    [class.active]="selectedSlot === slot"
+                    (click)="selectSlot(slot)">
+              <strong>{{ slot.startTime | date:'HH:mm' }} - {{ slot.endTime | date:'HH:mm' }}</strong><br>
+              <small>Staff: {{ slot.staffName }}</small>
+            </button>
+          </div>
+
+          <div *ngIf="errorMessage" class="alert alert-danger mt-3">{{ errorMessage }}</div>
+          
+          <button class="btn btn-primary mt-3" 
+                  (click)="createAppointment()" 
+                  [disabled]="!selectedSlot">
+            Confirmar Cita
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

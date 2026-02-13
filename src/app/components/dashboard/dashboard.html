@@ -1,0 +1,43 @@
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Mis Citas</h2>
+    <div>
+      <a routerLink="/create-appointment" class="btn btn-success me-2">Nueva Cita</a>
+      <button class="btn btn-outline-danger" (click)="logout()">Cerrar Sesión</button>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="text-center">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Cargando...</span>
+    </div>
+  </div>
+
+  <div *ngIf="!loading && appointments.length === 0" class="alert alert-info">
+    No tienes citas agendadas.
+  </div>
+
+  <div class="row">
+    <div *ngFor="let appt of appointments" class="col-md-6 mb-3">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">{{ appt.serviceName }}</h5>
+          <h6 class="card-subtitle mb-2 text-muted">Con {{ appt.staffName }}</h6>
+          <p class="card-text">
+            Fecha: {{ appt.startTime | date:'dd/MM/yyyy HH:mm' }}<br>
+            Estado: <span class="badge" [ngClass]="{
+              'bg-success': appt.status === 'Scheduled',
+              'bg-danger': appt.status === 'Cancelled',
+              'bg-secondary': appt.status === 'Completed'
+            }">{{ appt.status }}</span>
+          </p>
+          <button *ngIf="appt.status === 'Scheduled'" 
+                  class="btn btn-sm btn-outline-danger" 
+                  (click)="cancelAppointment(appt.id)">
+            Cancelar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
